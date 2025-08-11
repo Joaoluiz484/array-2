@@ -1,0 +1,36 @@
+<script>
+    
+let gabarito = [];
+
+for (let i = 0; i < 8; i++) {
+  gabarito[i] = prompt("Digite a resposta correta da questão " + (i + 1) + ":").toUpperCase();
+}
+
+let totalAlunos = 10;
+
+let aprovados = 0;
+
+for (let aluno = 1; aluno <= totalAlunos; aluno++) {
+  let numeroAluno = prompt("Digite o número do aluno " + aluno + ":");
+  let nota = 0;
+  
+  for (let q = 0; q < 8; q++) {
+    let resposta = prompt("Aluno " + numeroAluno + " - Resposta da questão " + (q + 1) + ":").toUpperCase();
+
+    if (resposta === gabarito[q]) {
+      nota++; 
+    }
+  }
+  
+  if (nota >= 6) {
+    aprovados++;
+  }
+  
+  console.log("Aluno " + numeroAluno + " - Nota: " + nota);
+}
+
+let porcentagem = (aprovados / totalAlunos) * 100;
+
+console.log("Porcentagem de aprovação: " + porcentagem.toFixed(2) + "%");
+
+</script>

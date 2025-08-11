@@ -1,0 +1,49 @@
+<script>
+
+let nomes = [];
+let vendas = [];
+let comissoes = [];
+let valoresReceber = [];
+
+let totalVendas = 0;
+
+for (let i = 0; i < 10; i++) {
+  nomes[i] = prompt("Digite o nome do vendedor " + (i + 1) + ":");
+  vendas[i] = +prompt("Digite o total de vendas do " + nomes[i] + ":");
+  comissoes[i] = +prompt("Digite o percentual de comissão do " + nomes[i] + " (ex: 5 para 5%):");
+  
+  valoresReceber[i] = (comissoes[i] / 100) * vendas[i];
+  
+  totalVendas += vendas[i];
+}
+
+console.log("Relatório de comissões:");
+for (let i = 0; i < 10; i++) {
+  console.log(nomes[i] + " - Comissão a receber: R$ " + valoresReceber[i].toFixed(2));
+}
+
+let maiorValor = valoresReceber[0];
+let menorValor = valoresReceber[0];
+let nomeMaior = nomes[0];
+let nomeMenor = nomes[0];
+
+for (let i = 1; i < 10; i++) {
+  if (valoresReceber[i] > maiorValor) {
+    maiorValor = valoresReceber[i];
+    nomeMaior = nomes[i];
+  }
+  if (valoresReceber[i] < menorValor) {
+    menorValor = valoresReceber[i];
+    nomeMenor = nomes[i];
+  }
+}
+
+console.log("\nTotal das vendas: R$ " + totalVendas.toFixed(2));
+console.log("Maior comissão: R$ " + maiorValor.toFixed(2) + " - Receberá: " + nomeMaior);
+console.log("Menor comissão: R$ " + menorValor.toFixed(2) + " - Receberá: " + nomeMenor);
+
+
+
+
+
+</script>

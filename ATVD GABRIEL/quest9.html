@@ -1,0 +1,23 @@
+<script>
+
+let vetorA = [];
+let vetorB = [];
+
+for (let i = 0; i < 20; i++) {
+  vetorA[i] = prompt("Digite o " + (i + 1) + "º caractere do vetor A:");
+  vetorB[i] = prompt("Digite o " + (i + 1) + "º caractere do vetor B:");
+}
+
+console.log("Vetor A antes da troca:", vetorA);
+console.log("Vetor B antes da troca:", vetorB);
+
+for (let i = 0; i < 20; i++) {
+  let temp = vetorA[i];
+  vetorA[i] = vetorB[19 - i];
+  vetorB[19 - i] = temp;
+}
+
+console.log("Vetor A depois da troca:", vetorA);
+console.log("Vetor B depois da troca:", vetorB);
+
+</script>

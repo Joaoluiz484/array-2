@@ -1,0 +1,51 @@
+<script>
+    
+let nomesFunc = [];
+let salarios = [];
+let tempoServico = [];
+
+for (let i = 0; i < 5; i++) {
+  nomesFunc[i] = prompt("Nome do funcionário " + (i + 1) + ":");
+  salarios[i] = +prompt("Salário de " + nomesFunc[i] + ":");
+  tempoServico[i] = +prompt("Tempo de serviço (anos) de " + nomesFunc[i] + ":");
+}
+
+let nomesSemAumento = [];
+let nomesComAumento = [];
+let novosSalarios = [];
+
+for (let i = 0; i < 5; i++) {
+  let temTempo = tempoServico[i] > 5;
+  let salarioBaixo = salarios[i] < 800;
+  let aumento = 0;
+
+  if (temTempo && salarioBaixo) {
+    aumento = 0.35;
+  } else if (temTempo) {
+    aumento = 0.25;
+  } else if (salarioBaixo) {
+    aumento = 0.15;
+  }
+
+  if (aumento > 0) {
+    novosSalarios[i] = salarios[i] * (1 + aumento);
+    nomesComAumento.push(nomesFunc[i]);
+  } else {
+    nomesSemAumento.push(nomesFunc[i]);
+  }
+}
+
+
+console.log("Funcionários sem aumento:");
+for (let i = 0; i < nomesSemAumento.length; i++) {
+  console.log(nomesSemAumento[i]);
+}
+
+console.log("\nFuncionários com aumento e seus novos salários:");
+for (let i = 0; i < nomesComAumento.length; i++) {
+  
+  let idx = nomesFunc.indexOf(nomesComAumento[i]);
+  console.log(nomesComAumento[i] + " - Novo salário: R$ " + novosSalarios[idx].toFixed(2));
+}
+
+</script>

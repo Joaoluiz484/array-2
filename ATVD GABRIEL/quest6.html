@@ -1,0 +1,47 @@
+<script>
+
+let nomes = [];
+let medias = [];
+
+for (let i = 0; i < 7; i++) {
+  nomes[i] = prompt("Digite o nome do aluno " + (i + 1) + ":");
+  medias[i] = +prompt("Digite a média final do aluno " + nomes[i] + ":");
+}
+
+let indiceMaior = 0;
+let empate = false;
+
+for (let i = 1; i < 7; i++) {
+  if (medias[i] > medias[indiceMaior]) {
+    indiceMaior = i;
+    empate = false;
+  } else if (medias[i] === medias[indiceMaior] && i !== indiceMaior) {
+    empate = true;
+  }
+}
+
+if (!empate) {
+  console.log("Aluno com maior média: " + nomes[indiceMaior] + " - Média: " + medias[indiceMaior]);
+} else {
+  console.log("Houve empate na maior média, não será exibido um único aluno.");
+}
+
+console.log("\nAlunos que precisam fazer exame final:");
+
+for (let i = 0; i < 7; i++) {
+  if (medias[i] < 7) {
+   
+    let notaNecessaria = 10 - medias[i];
+
+   
+    if (notaNecessaria > 10) {
+      console.log(nomes[i] + " não pode ser aprovado no exame.");
+    } else {
+      console.log(nomes[i] + " precisa tirar pelo menos " + notaNecessaria.toFixed(2) + " no exame final.");
+    }
+  }
+}
+
+
+
+</script>

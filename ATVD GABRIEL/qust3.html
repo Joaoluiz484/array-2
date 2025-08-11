@@ -1,0 +1,32 @@
+<script>
+
+function ehPrimo(num) {
+  if (num <= 1) {
+    return false;
+  }
+  for (let i = 2; i <= Math.sqrt(num); i++) {
+    if (num % i === 0) {
+      return false;
+    }
+  }
+  return true;
+}
+
+let numeros = [];
+
+for (let i = 0; i < 9; i++) {
+  numeros[i] = +prompt("Digite o número inteiro " + (i + 1) + ":");
+}
+
+console.log("Números primos e suas posições:");
+
+for (let i = 0; i < 9; i++) {
+  if (ehPrimo(numeros[i])) {
+    console.log("Número primo: " + numeros[i] + " na posição: " + i);
+  }
+}
+
+
+
+
+</script>
